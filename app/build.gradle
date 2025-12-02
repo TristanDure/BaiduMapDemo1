@@ -1,0 +1,54 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.example.baidumapdemo1'
+    compileSdk {
+        version = release(36)
+    }
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['libs']
+        }
+    }
+    defaultConfig {
+        applicationId "com.example.baidumapdemo1"
+        minSdk 32
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+        ndk {
+            // 告诉 Gradle 只打包 ARM 的库，并让模拟器通过转换机制运行（如果是新版模拟器）
+            // 或者你需要下载百度地图 SDK 中的 x86 架构库放入 jniLibs/x86 文件夹
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86'
+        }
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.activity
+    implementation libs.constraintlayout
+    implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+    // 【新增】高德地图的依赖（3D地图 + 定位）
+    //implementation 'com.amap.api:3dmap:9.8.0'
+//    implementation 'com.amap.api:location:6.4.0'
+}
